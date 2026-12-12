@@ -1,89 +1,52 @@
 #############
 # Variables #
 #############
-current_date = `date +%Y%m%d`
-rosary_doc = rosario_angelus
-wakeup_sleep_doc = acostarse_levantarse
-sleep_doc = acostarse
-week_doc = semana_santificada
-week_sp_doc = semana_santificada_castellano
-output_rosary = ${current_date}_${rosary_doc}
-output_wakeup_sleep = ${current_date}_${wakeup_sleep_doc}
-output_sleep = ${current_date}_${sleep_doc}
-output_week = ${current_date}_${week_doc}
-output_week_sp = ${current_date}_${week_sp}
-######################################################################################################################################################################
+CURRENT_DATE := $(shell date +%Y%m%d)
 
-.PHONY = delete_a4 delete_wakeup move_aux
+BUILD_DIR := build
+DIST_DIR  := dist
+
+ROSARY_DOC  := rosario_angelus
+WAKEUP_DOC  := acostarse_levantarse
+WEEK_DOC    := semana_santificada
+WEEK_SP_DOC := semana_santificada_castellano
+
+OUTPUT_ROSARY  := $(CURRENT_DATE)_$(ROSARY_DOC)
+OUTPUT_WAKEUP  := $(CURRENT_DATE)_$(WAKEUP_DOC)
+OUTPUT_WEEK    := $(CURRENT_DATE)_$(WEEK_DOC)
+OUTPUT_WEEK_SP := $(CURRENT_DATE)_$(WEEK_SP_DOC)
+
+LATEXMK := TEXINPUTS=.:./styles//: latexmk -lualatex -interaction=nonstopmode -halt-on-error -outdir=$(BUILD_DIR)
+
+.PHONY: all rosary wakeup week week_sp clean dirs
 
 ################
-# Compila todo #
+# Build targets
 ################
 all: rosary wakeup week week_sp
-######################################################################################################################################################################
 
-############################
-# Compila la version larga #
-############################
-rosary: delete_rosary compile_rosary move_aux
+dirs:
+	mkdir -p $(BUILD_DIR) $(DIST_DIR)
 
-compile_rosary:
-	latexmk -lualatex -jobname=${output_rosary} 00_rosario_bilingue.tex
-	#pdf2ps ${output_rosary}.pdf -| psbook | psnup -Pa4 -pa4 -2 -d | ps2pdf - ${output_rosary}_booklet.pdf
+rosary: dirs
+	rm -f $(DIST_DIR)/*_$(ROSARY_DOC).pdf
+	$(LATEXMK) -jobname=$(OUTPUT_ROSARY) 00_rosario_bilingue.tex
+	cp $(BUILD_DIR)/$(OUTPUT_ROSARY).pdf $(DIST_DIR)/$(OUTPUT_ROSARY).pdf
 
-delete_rosary:
-	rm -f ./*${rosary_doc}*.pdf 
-	rm -f aux/{*${rosary_doc}.aux,*${rosary_doc}.log,*${rosary_doc}.fls,*${rosary_doc}.fdb_latexmk,*${rosary_doc}.dvi}
-######################################################################################################################################################################
+wakeup: dirs
+	rm -f $(DIST_DIR)/*_$(WAKEUP_DOC).pdf
+	$(LATEXMK) -jobname=$(OUTPUT_WAKEUP) 01_levantarse_acostarse.tex
+	cp $(BUILD_DIR)/$(OUTPUT_WAKEUP).pdf $(DIST_DIR)/$(OUTPUT_WAKEUP).pdf
 
-####################################
-# Oraciones Acostarse y Levantarse #
-####################################
-wakeup: delete_wakeup compile_wakeup move_aux
+week: dirs
+	rm -f $(DIST_DIR)/*_$(WEEK_DOC).pdf
+	$(LATEXMK) -jobname=$(OUTPUT_WEEK) 03_semana.tex
+	cp $(BUILD_DIR)/$(OUTPUT_WEEK).pdf $(DIST_DIR)/$(OUTPUT_WEEK).pdf
 
-compile_wakeup:
-	latexmk -lualatex -jobname=${output_wakeup_sleep} 01_levantarse_acostarse.tex
+week_sp: dirs
+	rm -f $(DIST_DIR)/*_$(WEEK_SP_DOC).pdf
+	$(LATEXMK) -jobname=$(OUTPUT_WEEK_SP) 03_semana_castellano.tex
+	cp $(BUILD_DIR)/$(OUTPUT_WEEK_SP).pdf $(DIST_DIR)/$(OUTPUT_WEEK_SP).pdf
 
-delete_wakeup:
-	rm -f ./*${wakeup_sleep_doc}.pdf
-	rm -f aux/{*${wakeup_sleep_doc}.aux,*${wakeup_sleep_doc}.log,*${wakeup_sleep_doc}.fls,*${wakeup_sleep_doc}.fdb_latexmk,*${wakeup_sleep_doc}.dvi}
-######################################################################################################################################################################
-
-######################
-# Semana Santificada #
-######################
-week: delete_week compile_week move_aux
-
-compile_week:
-	latexmk -lualatex -jobname=${output_week} 03_semana.tex
-
-delete_week:
-	rm -f ./*${week_doc}.pdf
-	rm -f aux/{*${week_doc}.aux,*${week_doc}.log,*${week_doc}.fls,*${week_doc}.fdb_latexmk,*${week_doc}.dvi}
-######################################################################################################################################################################
-
-#################################
-# Semana Santificada Castellano #
-#################################
-week_sp: delete_sp_week compile_sp_week move_aux
-
-compile_sp_week:
-	latexmk -lualatex -jobname=${output_week_sp} 03_semana_castellano.tex
-
-delete_sp_week:
-	rm -f ./*${week_sp_doc}.pdf
-	rm -f aux/{*${week_sp_doc}.aux,*${week_sp_doc}.log,*${week_sp_doc}.fls,*${week_sp_doc}.fdb_latexmk,*${week_sp_doc}.dvi}
-######################################################################################################################################################################
-
-#############
-# Genericos #
-#############
-move_aux:
-	mv *.log *.aux *.fdb_latexmk *.fls *.out *.aux *.bbl *.bcf *.blg *.xml aux
-
-
-
-
-
-
-
+clean:
+	rm -rf $(BUILD_DIR) $(DIST_DIR)
