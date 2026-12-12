@@ -9,6 +9,9 @@
 *.out
 *.bcf
 *.run.xml
+*.gaux
+*.glog
+*.synctex.gz
 
 *.dvi
 *.ps

@@ -50,3 +50,4 @@ week_sp: dirs
 
 clean:
 	rm -rf $(BUILD_DIR) $(DIST_DIR)
+	rm -f *.aux *.fls *.log *.fdb_latexmk *.bbl *.bcf *.blg *.out *.run.xml *.gaux *.glog *.synctex.gz
