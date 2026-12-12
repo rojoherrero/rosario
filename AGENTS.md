@@ -47,7 +47,7 @@ All documents require **LuaLaTeX** (mandatory for `gregoriotex` symbols like `\V
   - `\citabiblio{key}`: Safe `\cite{key}` active in `[book]` mode and silent in `[sheet]` mode.
   - `\iralfinal`: Cross-reference (`\cpageref{final-prayer}`) to closing prayers (book mode).
 - **Typography & orthography**:
-  - Preserve traditional liturgical Spanish phrasing (e.g., *vos/vuestro* forms) and Ecclesiastical Latin acute stress accents (`Glória`, `s{\ae}culórum`).
+  - Preserve traditional liturgical Spanish phrasing (e.g., *vos/vuestro* forms), **pre-2010 RAE tildes** (`sólo`, `éste`/`ésta`/`ése`/`aquélla`, traditional Bover-Cantera `fué`/`dió`/`vió`), and Ecclesiastical Latin acute stress accents (`Glória`, `s{\ae}culórum`).
   - Use `{\ae}` / `{\oe}` for Latin ligatures and `{!`}` / `{?`}` where existing files use LaTeX inverted punctuation ligatures.
   - Preserve biblical citations from the Bover-Cantera translation and existing `\cite{...}` keys from `styles/biblio.bib`.
 

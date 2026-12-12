@@ -1,1 +1,0 @@
-# Rosario Bíblico Meditado
