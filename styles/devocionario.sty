@@ -3,9 +3,12 @@
 
 \newif\ifdevocionario@book
 \devocionario@bookfalse
+\newif\ifdevocionariomovil
+\devocionariomovilfalse
 
-\DeclareOption{book}{\devocionario@booktrue}
-\DeclareOption{sheet}{\devocionario@bookfalse}
+\DeclareOption{book}{\devocionario@booktrue\devocionariomovilfalse}
+\DeclareOption{mobile}{\devocionario@booktrue\devocionariomoviltrue}
+\DeclareOption{sheet}{\devocionario@bookfalse\devocionariomovilfalse}
 \ProcessOptions\relax
 
 % Core LuaLaTeX & language packages
@@ -24,30 +27,96 @@
 
 % Mode-specific layout & packages
 \ifdevocionario@book
-  \geometry{
-    a4paper,
-    inner=20mm,
-    outer=10mm,
-    top=15mm,
-    bottom=15mm
-  }
-  \input{styles/metadata.tex}
-  \RequirePackage[spanish]{cleveref}
-  \RequirePackage{setspace}
-  \RequirePackage{paracol}
-  \RequirePackage{biblatex}
-  \addbibresource{styles/biblio.bib}
-  \RequirePackage{graphicx}
-  \graphicspath{{assets/images/}}
-  \RequirePackage{fancyhdr}
-  \pagestyle{fancy}
-  \fancyhf{}
-  \fancyfoot[LE,RO]{\thepage}
-  \renewcommand{\headrulewidth}{0pt}
-  \renewcommand{\footrulewidth}{0pt}
-  \setlength{\columnseprule}{0.4pt}
-  \colseprulecolor{black}
-  \def\columnseprulecolor{\color{black}}
+  \ifdevocionariomovil
+    \geometry{
+      paperwidth=105mm,
+      paperheight=185mm,
+      left=7mm,
+      right=7mm,
+      top=9mm,
+      bottom=13mm,
+      footskip=7mm
+    }
+    % Screen-friendly liturgical palette
+    \definecolor{red}{RGB}{175,24,24}
+    \definecolor{latintext}{gray}{0.22}
+    \definecolor{latinrule}{gray}{0.80}
+    \definecolor{navmuted}{gray}{0.45}
+    \input{styles/metadata.tex}
+    \RequirePackage[spanish]{cleveref}
+    \RequirePackage{setspace}
+    \RequirePackage{biblatex}
+    \addbibresource{styles/biblio.bib}
+    \RequirePackage{graphicx}
+    \graphicspath{{assets/images/}}
+    \RequirePackage{fancyhdr}
+    \setstretch{1.10}
+    \raggedbottom
+    \pagestyle{fancy}
+    \fancyhf{}
+    \fancyfoot[L]{\footnotesize\hyperlink{sec:indice}{\textcolor{red}{\textsc{Índice}}}}
+    \fancyfoot[C]{\footnotesize\hyperlink{final-prayer}{\textcolor{navmuted}{\textsc{Oraciones finales}}}}
+    \fancyfoot[R]{\footnotesize\textcolor{navmuted}{\thepage}}
+    \renewcommand{\headrulewidth}{0pt}
+    \renewcommand{\footrulewidth}{0.3pt}
+    \renewcommand{\footrule}{\hbox to\headwidth{\color{latinrule}\leaders\hrule height \footrulewidth\hfill}}
+    \fancypagestyle{plain}{%
+      \fancyhf{}%
+      \fancyfoot[L]{\footnotesize\hyperlink{sec:indice}{\textcolor{red}{\textsc{Índice}}}}%
+      \fancyfoot[C]{\footnotesize\hyperlink{final-prayer}{\textcolor{navmuted}{\textsc{Oraciones finales}}}}%
+      \fancyfoot[R]{\footnotesize\textcolor{navmuted}{\thepage}}%
+      \renewcommand{\headrulewidth}{0pt}%
+      \renewcommand{\footrulewidth}{0.3pt}%
+      \renewcommand{\footrule}{\hbox to\headwidth{\color{latinrule}\leaders\hrule height \footrulewidth\hfill}}%
+    }
+    % Compact headings for smartphone screen
+    \renewcommand{\@makeschapterhead}[1]{%
+      \vspace*{0.2em}%
+      {\parindent \z@ \centering \normalfont
+        \interlinepenalty\@M
+        \Large \bfseries #1\par\nobreak
+        \vskip 0.45em
+        {\color{red}\rule{0.4\textwidth}{0.6pt}}\par\nobreak
+        \vskip 0.9em
+      }%
+    }
+    \renewcommand\section{\@startsection{section}{1}{\z@}%
+      {-1.4ex \@plus -0.4ex \@minus -0.2ex}%
+      {0.7ex \@plus 0.2ex}%
+      {\normalfont\large\bfseries}}
+    \renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+      {-1.1ex \@plus -0.3ex \@minus -0.2ex}%
+      {0.5ex \@plus 0.2ex}%
+      {\normalfont\normalsize\bfseries}}
+    % No-op shims for print-only paracol directives used in shared sections
+    \newcommand{\footnotelayout}[1]{}
+    \newcommand{\ensurevspace}[1]{}
+  \else
+    \geometry{
+      a4paper,
+      inner=20mm,
+      outer=10mm,
+      top=15mm,
+      bottom=15mm
+    }
+    \input{styles/metadata.tex}
+    \RequirePackage[spanish]{cleveref}
+    \RequirePackage{setspace}
+    \RequirePackage{paracol}
+    \RequirePackage{biblatex}
+    \addbibresource{styles/biblio.bib}
+    \RequirePackage{graphicx}
+    \graphicspath{{assets/images/}}
+    \RequirePackage{fancyhdr}
+    \pagestyle{fancy}
+    \fancyhf{}
+    \fancyfoot[LE,RO]{\thepage}
+    \renewcommand{\headrulewidth}{0pt}
+    \renewcommand{\footrulewidth}{0pt}
+    \setlength{\columnseprule}{0.4pt}
+    \colseprulecolor{black}
+    \def\columnseprulecolor{\color{black}}
+  \fi
 \else
   \geometry{
     a4paper,
@@ -122,62 +191,172 @@
 }
 
 \newcommand{\separadordoble}{%
-  \begin{center}%
-    \begin{spacing}{0.25}%
-      \rule{20em}{0.4pt}\\%
-      \rule{20em}{0.4pt}%
-    \end{spacing}%
-  \end{center}%
+  \ifdevocionariomovil
+    \clearpage
+  \else
+    \begin{center}%
+      \begin{spacing}{0.25}%
+        \rule{20em}{0.4pt}\\%
+        \rule{20em}{0.4pt}%
+      \end{spacing}%
+    \end{center}%
+  \fi
 }
 
 \ifdevocionario@book
+  \newcommand{\anclabookmark}[3][0]{%
+    \hypertarget{#2}{}%
+    \pdfbookmark[#1]{#3}{#2}%
+  }
+  \newcommand{\botonmovil}[2]{%
+    \hyperlink{#1}{%
+      \fcolorbox{red!60}{red!4}{\footnotesize\textcolor{red}{\textbf{#2}}}%
+    }%
+  }
   \newcommand{\iralfinal}{%
-    \begin{center}%
-      \textcolor{red}{Una vez terminamos nos vamos a la \cpageref{final-prayer} para las oraciones finales.}%
-    \end{center}%
+    \ifdevocionariomovil
+      \begin{center}%
+        \vspace{0.35em}%
+        \hyperlink{final-prayer}{%
+          \fcolorbox{red}{red!5}{\parbox{0.88\linewidth}{\centering\small\textcolor{red}{\textbf{Ir a las oraciones finales}\;\normalfont(pág.~\pageref*{final-prayer})}}}%
+        }%
+        \vspace{0.25em}%
+      \end{center}%
+    \else
+      \begin{center}%
+        \textcolor{red}{Una vez terminamos nos vamos a la \cpageref{final-prayer} para las oraciones finales.}%
+      \end{center}%
+    \fi
   }
 \fi
 
 % ===========================
-% Bilingual Paracol Helpers
+% Bilingual Layout Helpers
 % ===========================
 
+\newenvironment{bloquebilingue}{%
+  \ifdevocionariomovil
+    \par\begingroup\setlength{\parindent}{0pt}%
+  \else
+    \begin{paracol}{2}%
+  \fi
+}{%
+  \ifdevocionariomovil
+    \endgroup\par
+  \else
+    \end{paracol}%
+  \fi
+}
+
+\newenvironment{semanacolumnas}{%
+  \ifdevocionariomovil
+    \par
+  \else
+    \begin{multicols}{2}%
+  \fi
+}{%
+  \ifdevocionariomovil
+    \par
+  \else
+    \end{multicols}%
+  \fi
+}
+
+\newcommand{\separadorlatin}{%
+  \par\nopagebreak\vspace{0.25em}%
+  \noindent\makebox[\linewidth][c]{%
+    \textcolor{latinrule}{\rule[0.5ex]{0.26\linewidth}{0.35pt}}%
+    \hspace{0.55em}%
+    {\scriptsize\textcolor{navmuted}{\textsc{Latín}}}%
+    \hspace{0.55em}%
+    \textcolor{latinrule}{\rule[0.5ex]{0.26\linewidth}{0.35pt}}%
+  }%
+  \par\nopagebreak\vspace{0.2em}%
+}
+
+\newcommand{\finfilabilingue}{%
+  \par\vspace{0.7em}%
+}
+
 \newcommand{\espaciobilingue}[1]{%
-  \definecolumnpreamble{0}{\vspace{#1}}%
-  \definecolumnpreamble{1}{\vspace{#1}}%
+  \ifdevocionariomovil\else
+    \definecolumnpreamble{0}{\vspace{#1}}%
+    \definecolumnpreamble{1}{\vspace{#1}}%
+  \fi
 }
 
 \newcommand{\filabilingue}[2]{%
-  \begin{leftcolumn}%
-    \input{#1}%
-  \end{leftcolumn}%
-  \begin{otherlanguage}{latin}%
-    \begin{rightcolumn}%
-      \input{#2}%
-    \end{rightcolumn}%
-  \end{otherlanguage}%
+  \ifdevocionariomovil
+    \par\input{#1}\par
+    \separadorlatin
+    \begin{otherlanguage}{latin}%
+      \color{latintext}\input{#2}\par
+    \end{otherlanguage}%
+    \finfilabilingue
+  \else
+    \begin{leftcolumn}%
+      \input{#1}%
+    \end{leftcolumn}%
+    \begin{otherlanguage}{latin}%
+      \begin{rightcolumn}%
+        \input{#2}%
+      \end{rightcolumn}%
+    \end{otherlanguage}%
+  \fi
 }
 
 \newcommand{\filabilinguesincro}[2]{%
-  \begin{leftcolumn*}%
-    \input{#1}%
-  \end{leftcolumn*}%
-  \begin{otherlanguage}{latin}%
-    \begin{rightcolumn}%
-      \input{#2}%
-    \end{rightcolumn}%
-  \end{otherlanguage}%
+  \ifdevocionariomovil
+    \filabilingue{#1}{#2}%
+  \else
+    \begin{leftcolumn*}%
+      \input{#1}%
+    \end{leftcolumn*}%
+    \begin{otherlanguage}{latin}%
+      \begin{rightcolumn}%
+        \input{#2}%
+      \end{rightcolumn}%
+    \end{otherlanguage}%
+  \fi
 }
 
 \newcommand{\filabilinguenota}[3]{%
-  \begin{leftcolumn*}[#1]%
-    \input{#2}%
-  \end{leftcolumn*}%
-  \begin{otherlanguage}{latin}%
-    \begin{rightcolumn}%
-      \input{#3}%
-    \end{rightcolumn}%
-  \end{otherlanguage}%
+  \ifdevocionariomovil
+    \par\goodbreak\vspace{0.25em}%
+    {\centering #1\par\nobreak}\nobreak\vspace{0.2em}\nobreak
+    \filabilingue{#2}{#3}%
+  \else
+    \begin{leftcolumn*}[{#1}]%
+      \input{#2}%
+    \end{leftcolumn*}%
+    \begin{otherlanguage}{latin}%
+      \begin{rightcolumn}%
+        \input{#3}%
+      \end{rightcolumn}%
+    \end{otherlanguage}%
+  \fi
+}
+
+\newcommand{\filabilinguecontenidonota}[3]{%
+  \ifdevocionariomovil
+    \par\goodbreak\vspace{0.25em}%
+    {\centering #1\par\nobreak}\nobreak\vspace{0.2em}\nobreak
+    \par #2\par
+    \separadorlatin
+    \begin{otherlanguage}{latin}%
+      \color{latintext}#3\par
+    \end{otherlanguage}%
+    \finfilabilingue
+  \else
+    \begin{leftcolumn*}[{#1}]%
+      #2%
+    \end{leftcolumn*}%
+    \begin{otherlanguage}{latin}%
+      \begin{rightcolumn}%
+        #3%
+      \end{rightcolumn}%
+    \end{otherlanguage}%
+  \fi
 }
 
 % ===========================
@@ -189,16 +368,21 @@
 \misteriocolumnafalse
 
 \newcommand{\misterio}[3]{%
-  \ifmisteriocolumna
-    \begin{center}%
-      \textbf{\textsc{#1}}%
-
-      \textcolor{red}{#2}%
-    \end{center}%
+  \ifdevocionariomovil
+    \par\vspace{0.35em}%
+    {\centering\textbf{\textsc{#1}}\par\nopagebreak\textcolor{red}{\small #2}\par}\nopagebreak\vspace{0.3em}%
   \else
-    \noindent\textbf{\textsc{#1}}\hfill\textcolor{red}{#2}%
+    \ifmisteriocolumna
+      \begin{center}%
+        \textbf{\textsc{#1}}%
 
-    \vspace{0.25em}%
+        \textcolor{red}{#2}%
+      \end{center}%
+    \else
+      \noindent\textbf{\textsc{#1}}\hfill\textcolor{red}{#2}%
+
+      \vspace{0.25em}%
+    \fi
   \fi
   #3%
 }

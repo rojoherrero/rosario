@@ -8,7 +8,8 @@ All documents require **LuaLaTeX** (mandatory for `gregoriotex` symbols like `\V
 
 | Document | Entry Point | Make Target | Needs Biber |
 |---|---|---|---|
-| Bilingual Rosary + Week + Angelus | `00_rosario_bilingue.tex` | `make rosary` | Yes (`styles/biblio.bib`) |
+| Bilingual Rosary + Week + Angelus (A4 Print) | `00_rosario_bilingue.tex` | `make rosary` | Yes (`styles/biblio.bib`) |
+| Bilingual Rosary + Week + Angelus (Mobile/Screen) | `00_rosario_bilingue_movil.tex` | `make rosary_mobile` | Yes (`styles/biblio.bib`) |
 | Morning & Night Prayers | `01_levantarse_acostarse.tex` | `make wakeup` | No |
 | *Semana Santificada* (ES/LA) | `03_semana.tex` | `make week` | No |
 | *Semana Santificada* (ES only) | `03_semana_castellano.tex` | `make week_sp` | No |
@@ -20,12 +21,12 @@ All documents require **LuaLaTeX** (mandatory for `gregoriotex` symbols like `\V
 
 ## Repository Structure
 - `styles/`:
-  - `devocionario.sty`: Shared LuaLaTeX package (`[book]` or `[sheet]` option) loading `fontspec`, `babel`, `microtype`, `gregoriotex`, `lettrine`, `xcolor`, `geometry`, hyphenation, and all liturgical/layout macros.
+  - `devocionario.sty`: Shared LuaLaTeX package (`[book]`, `[mobile]`, or `[sheet]` option) loading `fontspec`, `babel`, `microtype`, `gregoriotex`, `lettrine`, `xcolor`, `geometry`, hyphenation, and all liturgical/layout macros.
   - `metadata.tex`: `hyperref` PDF metadata for `00_rosario_bilingue.tex`.
   - `biblio.bib`: BibLaTeX sources (Bover-Cantera Bible, traditional missals/breviaries, Compendium).
   - `hyphenation.tex`: Custom Spanish/Latin hyphenation overrides (loaded automatically by `devocionario.sty`).
 - `assets/images/`: Title page artwork (`foto-04.jpg`).
-- `sections/`: High-level sections of `00_rosario_bilingue.tex` (`portada.tex`, `rosario_inicio.tex`, `rosario_dias.tex`, `rosario_final.tex`, `angelus_regina.tex`).
+- `sections/`: High-level sections shared by `00_rosario_bilingue.tex` and `00_rosario_bilingue_movil.tex` (`portada.tex`, `indice_movil.tex`, `rosario_inicio.tex`, `rosario_dias.tex`, `rosario_final.tex`, `angelus_regina.tex`).
 - `prayers/<prayer>/`: Deduplicated modular prayer fragments shared across documents.
   - Use `\oracion{<path>}` (drop cap) or `\oracionsencilla{<path>}` (inline red initial) for files using `\oracioninicial{L}{etters}`.
   - Specialized variants remain only where liturgical structure differs (`*_vr.tex` for V/R splits, `*_inicio.tex` for incipits, `*_00.tex`..`*_03.tex` for multi-part prayers).
@@ -38,7 +39,8 @@ All documents require **LuaLaTeX** (mandatory for `gregoriotex` symbols like `\V
 
 ## LaTeX & Formatting Conventions
 - **Bilingual layout (`styles/devocionario.sty`)**:
-  - Use `\filabilingue{es}{la}`, `\filabilinguesincro{es}{la}`, `\filabilinguenota{header}{es}{la}`, and `\espaciobilingue{len}` inside `paracol` instead of hand-writing `leftcolumn`/`rightcolumn` + `otherlanguage{latin}` boilerplate. Always reset `\espaciobilingue{0em}` before closing or changing sections.
+  - Use `\begin{bloquebilingue}` ... `\end{bloquebilingue}` with `\filabilingue{es}{la}`, `\filabilinguesincro{es}{la}`, `\filabilinguenota{header}{es}{la}`, `\filabilinguecontenidonota{header}{es}{la}`, and `\espaciobilingue{len}` instead of hand-writing `paracol`/`leftcolumn`/`rightcolumn` + `otherlanguage{latin}` boilerplate. Always reset `\espaciobilingue{0em}` before closing or changing sections. In `[book]` mode this renders side-by-side `paracol{2}`; in `[mobile]` mode it renders single-column stacked ES/LA blocks.
+  - Use `\begin{semanacolumnas}` ... `\end{semanacolumnas}` for *Semana Santificada* blocks (2 columns in `[book]`, 1 column in `[mobile]`).
 - **Liturgical & devotional macros (`styles/devocionario.sty`)**:
   - `\primeraletragranderoja{L}{etters}`, `\primeraletragrande{L}{etters}`, `\oracioninicial{L}{etters}`: 2-line drop caps (with `\space\ignorespaces` so trailing spaces are safe either way).
   - `\versiculo{...}`, `\respuesta{...}`, `\versiculorespuesta{V}{R}`, `\versiculorespuestaseguido{V}{R}`: Red `℣.` / `℟.` (`gregoriotex` `\Vbar` / `\Rbar`) — automatically append a trailing period.
@@ -53,5 +55,5 @@ All documents require **LuaLaTeX** (mandatory for `gregoriotex` symbols like `\V
 
 ## Verification
 After any `.tex` or `.sty` edit, run `make all` and verify:
-- All 4 PDFs build into `dist/` with exit code `0`.
+- All 5 PDFs build into `dist/` with exit code `0`.
 - No undefined citations, missing `\input` files, or broken references in `build/*.log`.

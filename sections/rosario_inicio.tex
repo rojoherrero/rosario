@@ -1,19 +1,16 @@
-\chapter*{\centering\textcolor{red}{S}anto \textcolor{red}{R}osario \textcolor{red}{M}editado \\ y \\ \textcolor{red}{S}emana \textcolor{red}{S}antificada\raisebox{0.5ex}{\normalsize\footnotemark}}
+\chapter*{\anclabookmark[0]{sec:inicio}{Inicio del Rosario}\centering\textcolor{red}{S}anto \textcolor{red}{R}osario \textcolor{red}{M}editado \\ y \\ \textcolor{red}{S}emana \textcolor{red}{S}antificada\raisebox{0.5ex}{\normalsize\footnotemark}}
 \footnotetext{Todos los pasajes bíblicos han sido sacados de \cite{bover-cantera}.}
 
-\begin{paracol}{2}
+\begin{bloquebilingue}
       \ensurevspace{20mm}
 
       \filabilingue{prayers/senal_cruz/castellano.tex}{prayers/senal_cruz/latin.tex}
 
-      \begin{leftcolumn*}[\centering\textcolor{red}{Acto de contrición\footnote{En vez del \textit{Señor mío, Jesucristo} o del \textit{Confíteor}, podemos rezar\cite{compendio}: \input{prayers/contricion/dios_mio/castellano_sencillo.tex} || Latín: \input{prayers/contricion/dios_mio/latin_sencillo.tex}}}\vspace{0.5em}]
-            \input{prayers/contricion/senor_mio_jesucristo.tex}\cite{reyero}
-      \end{leftcolumn*}
-      \begin{otherlanguage}{latin}
-            \begin{rightcolumn}
-                  \input{prayers/contricion/confiteor/latin.tex}\cite{breviarium}
-            \end{rightcolumn}
-      \end{otherlanguage}
+      \filabilinguecontenidonota{\centering\textcolor{red}{Acto de contrición}\footnote{En vez del \textit{Señor mío, Jesucristo} o del \textit{Confíteor}, podemos rezar\cite{compendio}: \input{prayers/contricion/dios_mio/castellano_sencillo.tex} || Latín: \input{prayers/contricion/dios_mio/latin_sencillo.tex}}\ifdevocionariomovil\else\vspace{0.5em}\fi}{%
+            \input{prayers/contricion/senor_mio_jesucristo.tex}\cite{reyero}%
+      }{%
+            \input{prayers/contricion/confiteor/latin.tex}\cite{breviarium}%
+      }
 
       \espaciobilingue{0.5em}
 
@@ -28,7 +25,7 @@
       \filabilinguesincro{prayers/versiculos/maria_madre/castellano.tex}{prayers/versiculos/maria_madre/latin.tex}
 
       \espaciobilingue{0em}
-\end{paracol}
+\end{bloquebilingue}
 
 \vspace{0.5em}
 
@@ -36,4 +33,8 @@
       \textcolor{red}{Decimos aquí las intenciones de este Rosario}
 \end{center}
 
-\vspace{-1em}
+\ifdevocionariomovil
+      \clearpage
+\else
+      \vspace{-1em}
+\fi

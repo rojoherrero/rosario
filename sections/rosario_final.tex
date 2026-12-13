@@ -1,13 +1,20 @@
-\vspace{-1em}
+\ifdevocionariomovil
+      \clearpage
+\else
+      \vspace{-1em}
+\fi
+\anclabookmark[0]{final-prayer}{Oraciones Finales y Letanías}%
 \label{final-prayer}
 
 \begin{center}
       \textcolor{red}{Terminados los misterios podemos rezar}
 \end{center}
 
-\begin{paracol}{2}
-      \filabilinguenota{\vspace{0.5em}\subsection*{\centering Letanías de Nuestra Señora}}%
+\begin{bloquebilingue}
+      \ifdevocionariomovil\begingroup\small\fi
+      \filabilinguenota{\anclabookmark[1]{sec:letanias}{Letanías de Nuestra Señora}\vspace{0.5em}\subsection*{\centering Letanías de Nuestra Señora}}%
         {prayers/letanias/castellano.tex}{prayers/letanias/latin.tex}
+      \ifdevocionariomovil\endgroup\fi
 
       \espaciobilingue{0.5em}
 
@@ -15,7 +22,7 @@
 
       \espaciobilingue{0em}
 
-      \filabilinguenota{\vspace{0.75em}\centering\textcolor{red}{Desde la Purificación hasta Sábado Santo y desde la Santísima Trinidad hasta el I Domingo de Adviento\cite{fraternidad}:}\vspace{0.5em}}%
+      \filabilinguenota{\anclabookmark[1]{sec:antifonas}{Antífonas Marianas}\vspace{0.75em}\centering\textcolor{red}{Desde la Purificación hasta Sábado Santo y desde la Santísima Trinidad hasta el I Domingo de Adviento\cite{fraternidad}:}\vspace{0.5em}}%
         {prayers/versiculos/salve/castellano_seguido.tex}{prayers/versiculos/salve/latin_seguido.tex}
 
       \espaciobilingue{0.5em}
@@ -51,7 +58,7 @@
 
       \espaciobilingue{0em}
 
-      \filabilinguenota{\vspace{0.75em}\centering\textcolor{red}{Rezamos ahora por el Santo Padre, nuestro Obispo y los fieles difuntos:}\vspace{0.5em}}%
+      \filabilinguenota{\anclabookmark[1]{sec:intenciones-finales}{Por el Papa, el Obispo y los Difuntos}\vspace{0.75em}\centering\textcolor{red}{Rezamos ahora por el Santo Padre, nuestro Obispo y los fieles difuntos:}\vspace{0.5em}}%
         {prayers/versiculos/el_senor_este/castellano.tex}{prayers/versiculos/el_senor_este/latin.tex}
 
       \espaciobilingue{0.5em}
@@ -60,23 +67,20 @@
       \filabilinguesincro{prayers/por_el_obispo/castellano.tex}{prayers/por_el_obispo/latin.tex}
       \filabilinguesincro{prayers/por_los_fieles_difuntos/castellano_00.tex}{prayers/por_los_fieles_difuntos/latin_00.tex}
       \filabilinguesincro{prayers/por_los_fieles_difuntos/castellano_01.tex}{prayers/por_los_fieles_difuntos/latin_01.tex}
-\end{paracol}
+\end{bloquebilingue}
 
 \footnotelayout{c}
 
-\begin{paracol}{2}
+\begin{bloquebilingue}
       \filabilinguesincro{prayers/versiculos/escucha_senor/castellano.tex}{prayers/versiculos/escucha_senor/latin.tex}
 
       \espaciobilingue{0em}
 
-      \begin{leftcolumn*}[\vspace{0.75em}\centering\textcolor{red}{Un Credo y una Salve a los Sagrados Corazones de Jesús y María.}\vspace{0.5em}]
-            \input{prayers/credo/apostoles_castellano.tex}\footnote{\input{prayers/credo/niceno_castellano_sencillo.tex}}
-      \end{leftcolumn*}
-      \begin{otherlanguage}{latin}
-            \begin{rightcolumn}
-                  \input{prayers/credo/apostoles_latin.tex}\footnote{\input{prayers/credo/niceno_latin_sencillo.tex}}
-            \end{rightcolumn}
-      \end{otherlanguage}
+      \filabilinguecontenidonota{\anclabookmark[1]{sec:credo-salve}{Credo, Salve y Oraciones Finales}\vspace{0.75em}\centering\textcolor{red}{Un Credo y una Salve a los Sagrados Corazones de Jesús y María.}\vspace{0.5em}}{%
+            \input{prayers/credo/apostoles_castellano.tex}\footnote{\input{prayers/credo/niceno_castellano_sencillo.tex}}%
+      }{%
+            \input{prayers/credo/apostoles_latin.tex}\footnote{\input{prayers/credo/niceno_latin_sencillo.tex}}%
+      }
 
       \espaciobilingue{0.5em}
 
@@ -90,4 +94,4 @@
       \filabilinguesincro{prayers/senal_cruz/castellano.tex}{prayers/senal_cruz/latin.tex}
 
       \espaciobilingue{0em}
-\end{paracol}
+\end{bloquebilingue}

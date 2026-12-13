@@ -2,10 +2,16 @@
 % DOMINGO %
 %%%%%%%%%%%
 
+\anclabookmark[0]{sec:domingo}{Domingo — Misterios Gloriosos}%
 \begin{center}
       \section*{Dominica (Domingo)}
 
       \textbf{\textsl{\large Misterios Gloriosos}}
+      \ifdevocionariomovil
+
+            \vspace{0.45em}
+            \botonmovil{sec:semana-domingo}{Semana Santificada: Santísima Trinidad}
+      \fi
 \end{center}
 
 \vspace{0.5em}
@@ -38,6 +44,7 @@
 
 \iralfinal
 
+\anclabookmark[1]{sec:semana-domingo}{Semana Santificada: Santísima Trinidad}%
 \begin{center}
       \rule{10em}{0.4pt}
 
@@ -46,9 +53,9 @@
       \textcolor{red}{Los domingos están dedicados a la Santísima Trinidad; para honrarla podemos rezar:}
 \end{center}
 
-\begin{multicols}{2}
+\begin{semanacolumnas}
       \input{week/domingo.tex}
-\end{multicols}
+\end{semanacolumnas}
 
 \separadordoble
 
@@ -56,10 +63,16 @@
 % LUNES %
 %%%%%%%%%
 
+\anclabookmark[0]{sec:lunes}{Lunes — Misterios Gozosos}%
 \begin{center}
       \section*{Feria Secunda (Lunes)}
 
       \textbf{\textsl{\large Misterios Gozosos}}
+      \ifdevocionariomovil
+
+            \vspace{0.45em}
+            \botonmovil{sec:semana-lunes}{Semana Santificada: Almas del Purgatorio}
+      \fi
 \end{center}
 
 \vspace{0.5em}
@@ -92,6 +105,7 @@
 
 \iralfinal
 
+\anclabookmark[1]{sec:semana-lunes}{Semana Santificada: Almas del Purgatorio}%
 \begin{center}
       \rule{10em}{0.4pt}
 
@@ -100,9 +114,9 @@
       \textcolor{red}{Los lunes están dedicados a las benditas almas del Purgatorio; para rogar por ellas podemos rezar:}
 \end{center}
 
-\begin{multicols}{2}
+\begin{semanacolumnas}
       \input{week/lunes.tex}
-\end{multicols}
+\end{semanacolumnas}
 
 \separadordoble
 
@@ -110,10 +124,16 @@
 % MARTES %
 %%%%%%%%%%
 
+\anclabookmark[0]{sec:martes}{Martes — Misterios Dolorosos}%
 \begin{center}
       \section*{Feria Tertia (Martes)}
 
       \textbf{\textsl{\large Misterios Dolorosos}}
+      \ifdevocionariomovil
+
+            \vspace{0.45em}
+            \botonmovil{sec:semana-martes}{Semana Santificada: Ángel de la Guarda}
+      \fi
 \end{center}
 
 \vspace{0.5em}
@@ -146,6 +166,7 @@
 
 \iralfinal
 
+\anclabookmark[1]{sec:semana-martes}{Semana Santificada: Ángel de la Guarda}%
 \begin{center}
       \rule{10em}{0.4pt}
 
@@ -154,9 +175,9 @@
       \textcolor{red}{Los martes están dedicados a nuestro Ángel de la Guarda; para pedir su protección podemos rezar:}
 \end{center}
 
-\begin{multicols}{2}
+\begin{semanacolumnas}
       \input{week/martes.tex}
-\end{multicols}
+\end{semanacolumnas}
 
 \separadordoble
 
@@ -164,10 +185,16 @@
 % MIERCOLES %
 %%%%%%%%%%%%%
 
+\anclabookmark[0]{sec:miercoles}{Miércoles — Misterios Gloriosos}%
 \begin{center}
       \section*{Feria Quarta (Miércoles)}
 
       \textbf{\textsl{\large Misterios Gloriosos}}
+      \ifdevocionariomovil
+
+            \vspace{0.45em}
+            \botonmovil{sec:semana-miercoles}{Semana Santificada: San José}
+      \fi
 \end{center}
 
 \vspace{0.5em}
@@ -200,6 +227,7 @@
 
 \iralfinal
 
+\anclabookmark[1]{sec:semana-miercoles}{Semana Santificada: San José}%
 \begin{center}
       \rule{10em}{0.4pt}
 
@@ -208,11 +236,11 @@
       \textcolor{red}{Los miércoles están dedicados al Patriarca San José; para pedir su intercesión podemos rezar:}
 \end{center}
 
-\vspace{-1.5em}
+\ifdevocionariomovil\else\vspace{-1.5em}\fi
 
-\begin{multicols}{2}
+\begin{semanacolumnas}
       \input{week/miercoles.tex}
-\end{multicols}
+\end{semanacolumnas}
 
 \separadordoble
 
@@ -220,75 +248,174 @@
 % JUEVES %
 %%%%%%%%%%
 
+\anclabookmark[0]{sec:jueves}{Jueves — Luminosos / Gozosos}%
 \section*{\centering Feria Quinta (Jueves)}
 
-\misteriocolumnatrue
-\begin{paracol}{2}
-      \begin{leftcolumn*}
-            \begin{center}
-                  \textcolor{red}{Forma Nueva}
+\ifdevocionariomovil
+      \begin{center}
+            \botonmovil{sec:jueves-nueva}{Forma Nueva: Luminosos}\\[0.45em]
+            \botonmovil{sec:jueves-trad}{Forma Tradicional: Gozosos}\\[0.45em]
+            \botonmovil{sec:semana-jueves}{Semana Santificada: Santísimo Sacramento}
+      \end{center}
 
-                  \textbf{\textsl{Misterios Luminosos}}
-            \end{center}
+      \vspace{0.3em}
 
-            \input{mysteries/04-luminosos/01-bautizo.tex}
-      \end{leftcolumn*}
-      \begin{rightcolumn}
-            \begin{center}
-                  \textcolor{red}{Forma Tradicional}
+      \anclabookmark[1]{sec:jueves-nueva}{Forma Nueva — Misterios Luminosos}%
+      \begin{center}
+            \textcolor{red}{\textsc{Forma Nueva}}
 
-                  \textbf{\textsl{Misterios Gozosos}}
-            \end{center}
+            \textbf{\textsl{\large Misterios Luminosos}}
+      \end{center}
 
-            \input{mysteries/02-gozosos/11-anunciacion.tex}
-      \end{rightcolumn}
-\end{paracol}
+      \vspace{0.4em}
 
-\input{prayers/oraciones_misterio_largo.tex}
+      \input{mysteries/04-luminosos/01-bautizo.tex}
 
-\begin{paracol}{2}
-      \begin{leftcolumn*}
-            \input{mysteries/04-luminosos/02-bodas.tex}
-            \input{prayers/oraciones_misterio.tex}
-      \end{leftcolumn*}
-      \begin{rightcolumn}
-            \input{mysteries/02-gozosos/12-visitacion.tex}
-            \input{prayers/oraciones_misterio.tex}
-      \end{rightcolumn}
+      \vspace{0.5em}
 
-      \begin{leftcolumn*}
-            \input{mysteries/04-luminosos/03-reino.tex}
-            \input{prayers/oraciones_misterio.tex}
-      \end{leftcolumn*}
-      \begin{rightcolumn}
-            \input{mysteries/02-gozosos/13-natividad.tex}
-            \input{prayers/oraciones_misterio.tex}
-      \end{rightcolumn}
+      \input{prayers/oraciones_misterio_largo.tex}
 
-      \begin{leftcolumn*}
-            \input{mysteries/04-luminosos/04-transfiguracion.tex}
-            \input{prayers/oraciones_misterio.tex}
-      \end{leftcolumn*}
-      \begin{rightcolumn}
-            \input{mysteries/02-gozosos/14-presentacion.tex}
-            \input{prayers/oraciones_misterio.tex}
-      \end{rightcolumn}
+      \vspace{0.6em}
 
-      \begin{leftcolumn*}
-            \input{mysteries/04-luminosos/05-eucaristia.tex}
-            \input{prayers/oraciones_misterio.tex}
-      \end{leftcolumn*}
-      \begin{rightcolumn}
-            \input{mysteries/02-gozosos/15-perdida.tex}
-            \input{prayers/oraciones_misterio.tex}
-      \end{rightcolumn}
+      \input{mysteries/04-luminosos/02-bodas.tex}
+      \input{prayers/oraciones_misterio.tex}
 
-      \espaciobilingue{0em}
-\end{paracol}
-\misteriocolumnafalse
+      \vspace{0.6em}
 
-\iralfinal
+      \input{mysteries/04-luminosos/03-reino.tex}
+      \input{prayers/oraciones_misterio.tex}
 
+      \vspace{0.6em}
+
+      \input{mysteries/04-luminosos/04-transfiguracion.tex}
+      \input{prayers/oraciones_misterio.tex}
+
+      \vspace{0.6em}
+
+      \input{mysteries/04-luminosos/05-eucaristia.tex}
+      \input{prayers/oraciones_misterio.tex}
+
+      \iralfinal
+
+      \begin{center}
+            \botonmovil{sec:semana-jueves}{Semana Santificada del Jueves}\\[0.45em]
+            \botonmovil{sec:jueves-trad}{Ver Forma Tradicional}
+      \end{center}
+
+      \clearpage
+
+      \anclabookmark[1]{sec:jueves-trad}{Forma Tradicional — Misterios Gozosos}%
+      \begin{center}
+            \section*{\centering Feria Quinta (Jueves)}
+
+            \textcolor{red}{\textsc{Forma Tradicional}}
+
+            \textbf{\textsl{\large Misterios Gozosos}}
+
+            \vspace{0.45em}
+            \botonmovil{sec:jueves-nueva}{Ver Forma Nueva}\hspace{0.4em}%
+            \botonmovil{sec:semana-jueves}{Semana Santificada}
+      \end{center}
+
+      \vspace{0.4em}
+
+      \input{mysteries/02-gozosos/11-anunciacion.tex}
+
+      \vspace{0.5em}
+
+      \input{prayers/oraciones_misterio_largo.tex}
+
+      \vspace{0.6em}
+
+      \input{mysteries/02-gozosos/12-visitacion.tex}
+      \input{prayers/oraciones_misterio.tex}
+
+      \vspace{0.6em}
+
+      \input{mysteries/02-gozosos/13-natividad.tex}
+      \input{prayers/oraciones_misterio.tex}
+
+      \vspace{0.6em}
+
+      \input{mysteries/02-gozosos/14-presentacion.tex}
+      \input{prayers/oraciones_misterio.tex}
+
+      \vspace{0.6em}
+
+      \input{mysteries/02-gozosos/15-perdida.tex}
+      \input{prayers/oraciones_misterio.tex}
+
+      \iralfinal
+\else
+      \misteriocolumnatrue
+      \begin{paracol}{2}
+            \begin{leftcolumn*}
+                  \begin{center}
+                        \textcolor{red}{Forma Nueva}
+
+                        \textbf{\textsl{Misterios Luminosos}}
+                  \end{center}
+
+                  \input{mysteries/04-luminosos/01-bautizo.tex}
+            \end{leftcolumn*}
+            \begin{rightcolumn}
+                  \begin{center}
+                        \textcolor{red}{Forma Tradicional}
+
+                        \textbf{\textsl{Misterios Gozosos}}
+                  \end{center}
+
+                  \input{mysteries/02-gozosos/11-anunciacion.tex}
+            \end{rightcolumn}
+      \end{paracol}
+
+      \input{prayers/oraciones_misterio_largo.tex}
+
+      \begin{paracol}{2}
+            \begin{leftcolumn*}
+                  \input{mysteries/04-luminosos/02-bodas.tex}
+                  \input{prayers/oraciones_misterio.tex}
+            \end{leftcolumn*}
+            \begin{rightcolumn}
+                  \input{mysteries/02-gozosos/12-visitacion.tex}
+                  \input{prayers/oraciones_misterio.tex}
+            \end{rightcolumn}
+
+            \begin{leftcolumn*}
+                  \input{mysteries/04-luminosos/03-reino.tex}
+                  \input{prayers/oraciones_misterio.tex}
+            \end{leftcolumn*}
+            \begin{rightcolumn}
+                  \input{mysteries/02-gozosos/13-natividad.tex}
+                  \input{prayers/oraciones_misterio.tex}
+            \end{rightcolumn}
+
+            \begin{leftcolumn*}
+                  \input{mysteries/04-luminosos/04-transfiguracion.tex}
+                  \input{prayers/oraciones_misterio.tex}
+            \end{leftcolumn*}
+            \begin{rightcolumn}
+                  \input{mysteries/02-gozosos/14-presentacion.tex}
+                  \input{prayers/oraciones_misterio.tex}
+            \end{rightcolumn}
+
+            \begin{leftcolumn*}
+                  \input{mysteries/04-luminosos/05-eucaristia.tex}
+                  \input{prayers/oraciones_misterio.tex}
+            \end{leftcolumn*}
+            \begin{rightcolumn}
+                  \input{mysteries/02-gozosos/15-perdida.tex}
+                  \input{prayers/oraciones_misterio.tex}
+            \end{rightcolumn}
+
+            \espaciobilingue{0em}
+      \end{paracol}
+      \misteriocolumnafalse
+
+      \iralfinal
+\fi
+
+\anclabookmark[1]{sec:semana-jueves}{Semana Santificada: Santísimo Sacramento}%
 \begin{center}
       \rule{10em}{0.4pt}
 
@@ -297,9 +424,9 @@
       \textcolor{red}{Los jueves están dedicados al Santísimo Sacramento del Altar; hagamos una visita al Santísimo y, para adorarle, podemos rezar:}
 \end{center}
 
-\begin{multicols}{2}
+\begin{semanacolumnas}
       \input{week/jueves.tex}
-\end{multicols}
+\end{semanacolumnas}
 
 \separadordoble
 
@@ -307,10 +434,16 @@
 % VIERNES %
 %%%%%%%%%%%
 
+\anclabookmark[0]{sec:viernes}{Viernes — Misterios Dolorosos}%
 \begin{center}
       \section*{Feria Sexta (Viernes)}
 
       \textbf{\textsl{\large Misterios Dolorosos}}
+      \ifdevocionariomovil
+
+            \vspace{0.45em}
+            \botonmovil{sec:semana-viernes}{Semana Santificada: Santo Vía Crucis}
+      \fi
 \end{center}
 
 \vspace{0.5em}
@@ -343,6 +476,7 @@
 
 \iralfinal
 
+\anclabookmark[1]{sec:semana-viernes}{Semana Santificada: Santo Vía Crucis}%
 \begin{center}
       \rule{10em}{0.4pt}
 
@@ -351,9 +485,9 @@
       \textcolor{red}{Los viernes están dedicados a la Pasión de N.S. Jesucristo; para recordarla podemos rezar el siguiente Vía Crucis\cite{sanchez-ruiz}:}
 \end{center}
 
-\begin{multicols}{2}
+\begin{semanacolumnas}
       \input{week/viernes.tex}
-\end{multicols}
+\end{semanacolumnas}
 
 \separadordoble
 
@@ -361,87 +495,186 @@
 % SABADO %
 %%%%%%%%%%
 
+\anclabookmark[0]{sec:sabado}{Sábado — Gozosos / Gloriosos}%
 \section*{\centering Sabbato (Sábado)}
 
-\misteriocolumnatrue
-\begin{paracol}{2}
-      \begin{leftcolumn}
-            \begin{center}
-                  \textcolor{red}{Forma Nueva}
+\ifdevocionariomovil
+      \begin{center}
+            \botonmovil{sec:sabado-nueva}{Forma Nueva: Gozosos}\\[0.45em]
+            \botonmovil{sec:sabado-trad}{Forma Tradicional: Gloriosos}\\[0.45em]
+            \botonmovil{sec:semana-sabado}{Semana Santificada: Virgen María}
+      \end{center}
 
-                  \textbf{\textsl{Misterios Gozosos}}
-            \end{center}
+      \vspace{0.3em}
 
-            \input{mysteries/02-gozosos/11-anunciacion.tex}
-      \end{leftcolumn}
-      \begin{rightcolumn}
-            \begin{center}
-                  \textcolor{red}{Forma Tradicional}
+      \anclabookmark[1]{sec:sabado-nueva}{Forma Nueva — Misterios Gozosos}%
+      \begin{center}
+            \textcolor{red}{\textsc{Forma Nueva}}
 
-                  \textbf{\textsl{Misterios Gloriosos}}
-            \end{center}
+            \textbf{\textsl{\large Misterios Gozosos}}
+      \end{center}
 
-            \input{mysteries/01-gloriosos/11-resurreccion.tex}
-      \end{rightcolumn}
-\end{paracol}
+      \vspace{0.4em}
 
-\begin{center}
-      \rule{20em}{0.4pt}
-\end{center}
+      \input{mysteries/02-gozosos/11-anunciacion.tex}
 
-\input{prayers/oraciones_misterio_largo.tex}
+      \vspace{0.5em}
 
-\begin{center}
-      \rule{20em}{0.4pt}
-\end{center}
+      \input{prayers/oraciones_misterio_largo.tex}
 
-\begin{paracol}{2}
-      \begin{leftcolumn*}
-            \input{mysteries/02-gozosos/12-visitacion.tex}
-            \input{prayers/oraciones_misterio.tex}
-      \end{leftcolumn*}
-      \begin{rightcolumn}
-            \input{mysteries/01-gloriosos/12-ascension.tex}
-            \input{prayers/oraciones_misterio.tex}
-      \end{rightcolumn}
+      \vspace{0.6em}
 
-      \espaciobilingue{-0.75em}
+      \input{mysteries/02-gozosos/12-visitacion.tex}
+      \input{prayers/oraciones_misterio.tex}
 
-      \begin{leftcolumn*}
-            \input{mysteries/02-gozosos/13-natividad.tex}
-            \input{prayers/oraciones_misterio.tex}
-      \end{leftcolumn*}
-      \begin{rightcolumn}
-            \input{mysteries/01-gloriosos/13-pentecostes.tex}
-            \input{prayers/oraciones_misterio.tex}
-      \end{rightcolumn}
+      \vspace{0.6em}
 
-      \newpage
+      \input{mysteries/02-gozosos/13-natividad.tex}
+      \input{prayers/oraciones_misterio.tex}
 
-      \begin{leftcolumn*}
-            \input{mysteries/02-gozosos/14-presentacion.tex}
-            \input{prayers/oraciones_misterio.tex}
-      \end{leftcolumn*}
-      \begin{rightcolumn}
-            \input{mysteries/01-gloriosos/14-asuncion.tex}
-            \input{prayers/oraciones_misterio.tex}
-      \end{rightcolumn}
+      \vspace{0.6em}
 
-      \begin{leftcolumn*}
-            \input{mysteries/02-gozosos/15-perdida.tex}
-            \input{prayers/oraciones_misterio.tex}
-      \end{leftcolumn*}
-      \begin{rightcolumn}
-            \input{mysteries/01-gloriosos/15-coronacion-bvm.tex}
-            \input{prayers/oraciones_misterio.tex}
-      \end{rightcolumn}
+      \input{mysteries/02-gozosos/14-presentacion.tex}
+      \input{prayers/oraciones_misterio.tex}
 
-      \espaciobilingue{0em}
-\end{paracol}
-\misteriocolumnafalse
+      \vspace{0.6em}
 
-\iralfinal
+      \input{mysteries/02-gozosos/15-perdida.tex}
+      \input{prayers/oraciones_misterio.tex}
 
+      \iralfinal
+
+      \begin{center}
+            \botonmovil{sec:semana-sabado}{Semana Santificada del Sábado}\\[0.45em]
+            \botonmovil{sec:sabado-trad}{Ver Forma Tradicional}
+      \end{center}
+
+      \clearpage
+
+      \anclabookmark[1]{sec:sabado-trad}{Forma Tradicional — Misterios Gloriosos}%
+      \begin{center}
+            \section*{\centering Sabbato (Sábado)}
+
+            \textcolor{red}{\textsc{Forma Tradicional}}
+
+            \textbf{\textsl{\large Misterios Gloriosos}}
+
+            \vspace{0.45em}
+            \botonmovil{sec:sabado-nueva}{Ver Forma Nueva}\hspace{0.4em}%
+            \botonmovil{sec:semana-sabado}{Semana Santificada}
+      \end{center}
+
+      \vspace{0.4em}
+
+      \input{mysteries/01-gloriosos/11-resurreccion.tex}
+
+      \vspace{0.5em}
+
+      \input{prayers/oraciones_misterio_largo.tex}
+
+      \vspace{0.6em}
+
+      \input{mysteries/01-gloriosos/12-ascension.tex}
+      \input{prayers/oraciones_misterio.tex}
+
+      \vspace{0.6em}
+
+      \input{mysteries/01-gloriosos/13-pentecostes.tex}
+      \input{prayers/oraciones_misterio.tex}
+
+      \vspace{0.6em}
+
+      \input{mysteries/01-gloriosos/14-asuncion.tex}
+      \input{prayers/oraciones_misterio.tex}
+
+      \vspace{0.6em}
+
+      \input{mysteries/01-gloriosos/15-coronacion-bvm.tex}
+      \input{prayers/oraciones_misterio.tex}
+
+      \iralfinal
+\else
+      \misteriocolumnatrue
+      \begin{paracol}{2}
+            \begin{leftcolumn}
+                  \begin{center}
+                        \textcolor{red}{Forma Nueva}
+
+                        \textbf{\textsl{Misterios Gozosos}}
+                  \end{center}
+
+                  \input{mysteries/02-gozosos/11-anunciacion.tex}
+            \end{leftcolumn}
+            \begin{rightcolumn}
+                  \begin{center}
+                        \textcolor{red}{Forma Tradicional}
+
+                        \textbf{\textsl{Misterios Gloriosos}}
+                  \end{center}
+
+                  \input{mysteries/01-gloriosos/11-resurreccion.tex}
+            \end{rightcolumn}
+      \end{paracol}
+
+      \begin{center}
+            \rule{20em}{0.4pt}
+      \end{center}
+
+      \input{prayers/oraciones_misterio_largo.tex}
+
+      \begin{center}
+            \rule{20em}{0.4pt}
+      \end{center}
+
+      \begin{paracol}{2}
+            \begin{leftcolumn*}
+                  \input{mysteries/02-gozosos/12-visitacion.tex}
+                  \input{prayers/oraciones_misterio.tex}
+            \end{leftcolumn*}
+            \begin{rightcolumn}
+                  \input{mysteries/01-gloriosos/12-ascension.tex}
+                  \input{prayers/oraciones_misterio.tex}
+            \end{rightcolumn}
+
+            \espaciobilingue{-0.75em}
+
+            \begin{leftcolumn*}
+                  \input{mysteries/02-gozosos/13-natividad.tex}
+                  \input{prayers/oraciones_misterio.tex}
+            \end{leftcolumn*}
+            \begin{rightcolumn}
+                  \input{mysteries/01-gloriosos/13-pentecostes.tex}
+                  \input{prayers/oraciones_misterio.tex}
+            \end{rightcolumn}
+
+            \newpage
+
+            \begin{leftcolumn*}
+                  \input{mysteries/02-gozosos/14-presentacion.tex}
+                  \input{prayers/oraciones_misterio.tex}
+            \end{leftcolumn*}
+            \begin{rightcolumn}
+                  \input{mysteries/01-gloriosos/14-asuncion.tex}
+                  \input{prayers/oraciones_misterio.tex}
+            \end{rightcolumn}
+
+            \begin{leftcolumn*}
+                  \input{mysteries/02-gozosos/15-perdida.tex}
+                  \input{prayers/oraciones_misterio.tex}
+            \end{leftcolumn*}
+            \begin{rightcolumn}
+                  \input{mysteries/01-gloriosos/15-coronacion-bvm.tex}
+                  \input{prayers/oraciones_misterio.tex}
+            \end{rightcolumn}
+
+            \espaciobilingue{0em}
+      \end{paracol}
+      \misteriocolumnafalse
+
+      \iralfinal
+\fi
+
+\anclabookmark[1]{sec:semana-sabado}{Semana Santificada: Virgen María}%
 \begin{center}
       \rule{10em}{0.4pt}
 
@@ -450,8 +683,8 @@
       \textcolor{red}{Los sábados están dedicados a la Bienaventurada Virgen María, Madre de Dios y Madre nuestra; además del Santo Rosario, podemos rezar:}
 \end{center}
 
-\begin{multicols}{2}
+\begin{semanacolumnas}
       \input{week/sabado.tex}
-\end{multicols}
+\end{semanacolumnas}
 
 \separadordoble

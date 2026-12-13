@@ -6,24 +6,26 @@ CURRENT_DATE := $(shell date +%Y%m%d)
 BUILD_DIR := build
 DIST_DIR  := dist
 
-ROSARY_DOC  := rosario_angelus
-WAKEUP_DOC  := acostarse_levantarse
-WEEK_DOC    := semana_santificada
-WEEK_SP_DOC := semana_santificada_castellano
+ROSARY_DOC        := rosario_angelus
+ROSARY_MOBILE_DOC := rosario_angelus_movil
+WAKEUP_DOC        := acostarse_levantarse
+WEEK_DOC          := semana_santificada
+WEEK_SP_DOC       := semana_santificada_castellano
 
-OUTPUT_ROSARY  := $(CURRENT_DATE)_$(ROSARY_DOC)
-OUTPUT_WAKEUP  := $(CURRENT_DATE)_$(WAKEUP_DOC)
-OUTPUT_WEEK    := $(CURRENT_DATE)_$(WEEK_DOC)
-OUTPUT_WEEK_SP := $(CURRENT_DATE)_$(WEEK_SP_DOC)
+OUTPUT_ROSARY        := $(CURRENT_DATE)_$(ROSARY_DOC)
+OUTPUT_ROSARY_MOBILE := $(CURRENT_DATE)_$(ROSARY_MOBILE_DOC)
+OUTPUT_WAKEUP        := $(CURRENT_DATE)_$(WAKEUP_DOC)
+OUTPUT_WEEK          := $(CURRENT_DATE)_$(WEEK_DOC)
+OUTPUT_WEEK_SP       := $(CURRENT_DATE)_$(WEEK_SP_DOC)
 
 LATEXMK := TEXINPUTS=.:./styles//: latexmk -lualatex -interaction=nonstopmode -halt-on-error -outdir=$(BUILD_DIR)
 
-.PHONY: all rosary wakeup week week_sp clean dirs
+.PHONY: all rosary rosary_mobile wakeup week week_sp clean dirs
 
 ################
 # Build targets
 ################
-all: rosary wakeup week week_sp
+all: rosary rosary_mobile wakeup week week_sp
 
 dirs:
 	mkdir -p $(BUILD_DIR) $(DIST_DIR)
@@ -32,6 +34,11 @@ rosary: dirs
 	rm -f $(DIST_DIR)/*_$(ROSARY_DOC).pdf
 	$(LATEXMK) -jobname=$(OUTPUT_ROSARY) 00_rosario_bilingue.tex
 	cp $(BUILD_DIR)/$(OUTPUT_ROSARY).pdf $(DIST_DIR)/$(OUTPUT_ROSARY).pdf
+
+rosary_mobile: dirs
+	rm -f $(DIST_DIR)/*_$(ROSARY_MOBILE_DOC).pdf
+	$(LATEXMK) -jobname=$(OUTPUT_ROSARY_MOBILE) 00_rosario_bilingue_movil.tex
+	cp $(BUILD_DIR)/$(OUTPUT_ROSARY_MOBILE).pdf $(DIST_DIR)/$(OUTPUT_ROSARY_MOBILE).pdf
 
 wakeup: dirs
 	rm -f $(DIST_DIR)/*_$(WAKEUP_DOC).pdf

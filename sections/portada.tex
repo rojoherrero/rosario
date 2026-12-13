@@ -1,18 +1,42 @@
 \begin{titlepage}
-      \begin{center}
+      \ifdevocionariomovil
+            \begin{center}
+                  \vspace*{\fill}
 
-            \vspace*{10em}
+                  {\Large\bfseries \uppercase{Santo Rosario,\\ Semana Santificada y Ángelus}}
 
-            {\Huge \uppercase{Santo Rosario, Semana Santificada y Ángelus}}
+                  \vspace{0.6em}
 
-            \vspace{1.5em}
+                  {\small\textcolor{red}{\textsc{Edición bilingüe para móvil}}}
 
-            {\includegraphics[scale=0.95]{foto-04.jpg}}
+                  \vspace{1.2em}
 
-            \vspace{0.5em}
+                  {\includegraphics[width=0.76\textwidth]{foto-04.jpg}}
 
-            Sergio
+                  \vspace{1em}
 
-            Valladolid (España), \monthyeardate
-      \end{center}
+                  {\small Sergio}
+
+                  {\footnotesize\textcolor{navmuted}{Valladolid (España), \monthyeardate}}
+
+                  \vspace*{\fill}
+            \end{center}
+      \else
+            \begin{center}
+
+                  \vspace*{10em}
+
+                  {\Huge \uppercase{Santo Rosario, Semana Santificada y Ángelus}}
+
+                  \vspace{1.5em}
+
+                  {\includegraphics[scale=0.95]{foto-04.jpg}}
+
+                  \vspace{0.5em}
+
+                  Sergio
+
+                  Valladolid (España), \monthyeardate
+            \end{center}
+      \fi
 \end{titlepage}

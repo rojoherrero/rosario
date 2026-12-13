@@ -1,14 +1,11 @@
-\begin{paracol}{2}
+\begin{bloquebilingue}
     \filabilingue{prayers/padrenuestro/castellano_vr.tex}{prayers/padrenuestro/latin_vr.tex}
 
-    \begin{leftcolumn*}[\vspace{0.75em}\centering\textcolor{red}{El avemaría se repite 10 veces}\vspace{0.5em}]
-        \indent\input{prayers/avemaria/castellano_vr.tex}
-    \end{leftcolumn*}
-    \begin{otherlanguage}{latin}
-        \begin{rightcolumn}
-            \indent\input{prayers/avemaria/latin_vr.tex}
-        \end{rightcolumn}
-    \end{otherlanguage}
+    \filabilinguecontenidonota{\ifdevocionariomovil\else\vspace{0.75em}\fi\centering\textcolor{red}{El avemaría se repite 10 veces}\ifdevocionariomovil\else\vspace{0.5em}\fi}{%
+        \ifdevocionariomovil\else\indent\fi\input{prayers/avemaria/castellano_vr.tex}%
+    }{%
+        \ifdevocionariomovil\else\indent\fi\input{prayers/avemaria/latin_vr.tex}%
+    }
 
     \espaciobilingue{0.5em}
 
@@ -16,4 +13,4 @@
     \filabilinguesincro{prayers/versiculos/maria_madre/castellano.tex}{prayers/versiculos/maria_madre/latin.tex}
 
     \espaciobilingue{0em}
-\end{paracol}
+\end{bloquebilingue}
