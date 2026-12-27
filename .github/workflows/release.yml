@@ -1,0 +1,82 @@
+name: Release Devotional PDFs
+
+on:
+  push:
+    tags:
+      - "*"
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Compile & Publish Devotional PDFs
+    runs-on: ubuntu-latest
+    env:
+      TEXINPUTS: ".:./styles//:"
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Prepare output directories
+        run: mkdir -p build/rosary build/rosary_mobile build/wakeup build/week build/week_sp dist
+
+      - name: Compile Bilingual Rosary (A4 Print)
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: 00_rosario_bilingue.tex
+          latexmk_use_lualatex: true
+          args: -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build/rosary -jobname=rosario_angelus
+
+      - name: Compile Bilingual Rosary (Mobile)
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: 00_rosario_bilingue_movil.tex
+          latexmk_use_lualatex: true
+          args: -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build/rosary_mobile -jobname=rosario_angelus_movil
+
+      - name: Compile Morning & Night Prayers
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: 01_levantarse_acostarse.tex
+          latexmk_use_lualatex: true
+          args: -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build/wakeup -jobname=acostarse_levantarse
+
+      - name: Compile Sanctified Week (ES/LA)
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: 03_semana.tex
+          latexmk_use_lualatex: true
+          args: -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build/week -jobname=semana_santificada
+
+      - name: Compile Sanctified Week (ES)
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: 03_semana_castellano.tex
+          latexmk_use_lualatex: true
+          args: -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build/week_sp -jobname=semana_santificada_castellano
+
+      - name: Collect and verify PDFs
+        run: |
+          cp build/rosary/rosario_angelus.pdf dist/
+          cp build/rosary_mobile/rosario_angelus_movil.pdf dist/
+          cp build/wakeup/acostarse_levantarse.pdf dist/
+          cp build/week/semana_santificada.pdf dist/
+          cp build/week_sp/semana_santificada_castellano.pdf dist/
+          ls -lh dist/
+          test -s dist/rosario_angelus.pdf
+          test -s dist/rosario_angelus_movil.pdf
+          test -s dist/acostarse_levantarse.pdf
+          test -s dist/semana_santificada.pdf
+          test -s dist/semana_santificada_castellano.pdf
+
+      - name: Attach PDFs to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          files: dist/*.pdf
+          generate_release_notes: true
